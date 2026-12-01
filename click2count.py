@@ -141,7 +141,7 @@ class PDFClickCounter:
         self._file_menu.add_command(label="💾  Save Session",   command=self.save_session)
         self._file_menu.add_command(label="📂  Load Session",   command=self.load_session)
         self._file_menu.add_separator()
-        self._file_menu.add_command(label="📊  Export Quote",    command=self.export_summary)
+        self._file_menu.add_command(label="📊  Export Count",    command=self.export_summary)
         self._file_menu.add_command(label="📄  Export PDF", command=self.export_marked_pdf)
         self._file_menu.add_separator()
         self._file_menu.add_command(label="ℹ️   About",             command=self._show_about)
@@ -373,17 +373,8 @@ class PDFClickCounter:
         result = colorchooser.askcolor(title=f"Choose colour for '{name}'", parent=self.root)
         if not result or not result[1]:
             return
-        price = simpledialog.askfloat(
-            "Category Price",
-            f"Price (exc GST) for '{name}':",
-            initialvalue=0.0,
-            minvalue=0.0,
-            parent=self.root,
-        )
-        if price is None:
-            price = 0.0
         cat_idx = len(self.categories)
-        self.categories.append({"name": name, "color": result[1], "price": price})
+        self.categories.append({"name": name, "color": result[1], "price": 0.0})
         self.clicks[cat_idx] = {}
         self.current_category = cat_idx
         self._refresh_category_menu()
